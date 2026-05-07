@@ -1,0 +1,386 @@
+[
+  {
+    "department": "developers",
+    "name": "api-design",
+    "description": "Use when the user is designing a new HTTP or GraphQL endpoint, reviewing an API for consistency, or asking how to version, paginate, or error from a public interface. Produces a resource model, an endpoint table, and an OpenAPI 3.1 spec fragment (or a GraphQL SDL fragment) that follows REST best practice.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "developers",
+    "name": "code-review",
+    "description": "Use when a user asks for a review of a diff, pull request, patch, or staged changes. Produces a structured review covering security, correctness, performance, style, and tests with severity-labelled findings and concrete fix suggestions tied to file and line.",
+    "safety": "safe"
+  },
+  {
+    "department": "developers",
+    "name": "commit-message",
+    "description": "Use when the user asks to write a commit message, draft a commit, or finalise a commit for a staged diff. Produces a Conventional Commits subject, optional body explaining the why, and BREAKING CHANGE footer when the diff changes a public contract.",
+    "safety": "safe"
+  },
+  {
+    "department": "developers",
+    "name": "debug",
+    "description": "Use when the user reports a bug, a failing test, an unexpected output, a production incident, or a behaviour that diverges from expectation. Runs a structured session \u2014 reproduce, isolate, hypothesise, verify, fix, and add a regression test \u2014 and never ships a \"fix that coincidentally works\".",
+    "safety": "writes-local"
+  },
+  {
+    "department": "developers",
+    "name": "documentation",
+    "description": "Use when the user asks for a README, API docs, an ADR, a changelog, a runbook, or any structured technical write-up. Generates the requested artifact from the codebase and git history, following widely-adopted conventions (Keep a Changelog, MADR ADRs, OpenAPI-driven API docs).",
+    "safety": "writes-local"
+  },
+  {
+    "department": "developers",
+    "name": "project-bootstrap",
+    "description": "Use when the user asks to scaffold a new project, start a repo from scratch, or set up a greenfield service in TypeScript/Node, Python/FastAPI, Go, or Rust. Produces a working layout with linting, formatting, tests, pre-commit hooks, GitHub Actions CI, a Dockerfile, a .gitignore, a README skeleton, and a license file.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "developers",
+    "name": "refactor",
+    "description": "Use when the user asks to clean up, simplify, rename, extract, inline, or restructure code without changing behaviour. Performs Fowler-style refactorings in small steps, running the test suite after every step; never proceeds when tests fail.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "developers",
+    "name": "ship-feature",
+    "description": "Use when a developer has written code for a single feature and wants a full pre-commit gate (tests generated, code reviewed, commit message drafted) in one pass. Chains test-writer, code-review, and commit-message end-to-end and produces a single report summarising the run.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "developers",
+    "name": "test-writer",
+    "description": "Use when the user asks to \"write tests for\", \"add unit tests\", \"cover this function\", or needs a regression test for a bug. Reads existing tests to infer the repo's conventions (framework, file layout, naming, setup/teardown, fixtures), then generates AAA-style tests for a target file or function, including deterministic edge cases.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "devops",
+    "name": "cost-optimizer",
+    "description": "Use when quarterly cloud bills need review or a cost-cut mandate lands. Ingests AWS Cost Explorer exports, Azure Cost Management data, or GCP Billing exports and returns a ranked list of idle resources, over-provisioned instances, unused reservations, and data-transfer waste with estimated monthly savings.",
+    "safety": "safe"
+  },
+  {
+    "department": "devops",
+    "name": "deploy",
+    "description": "Use when rolling out a new version of a service to staging or production. Runs tests, builds and pushes a container, performs a blue/green or canary rollout with health gates, and rolls back automatically on SLO breach.",
+    "safety": "destructive"
+  },
+  {
+    "department": "devops",
+    "name": "helm-charts",
+    "description": "Use when a Kubernetes application needs a new Helm chart or a substantial revision to an existing one. Scaffolds Chart.yaml, values.yaml with sensible defaults, and templates for Deployment, Service, Ingress, ConfigMap, and HPA, then validates with helm lint and helm diff against the live cluster.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "devops",
+    "name": "iac-generator",
+    "description": "Use when provisioning or modifying cloud infrastructure as code. Generates Terraform (HCL), Bicep, or Pulumi code for common resources (AKS/EKS, RDS, S3, VNet/VPC, IAM) with remote state, encryption, and least-privilege defaults.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "devops",
+    "name": "incident-response",
+    "description": "Use when an alert fires, a customer reports an outage, or a deploy goes sideways. Guides triage across logs (kubectl, CloudWatch, Loki), identifies the failing component, confirms blast radius, drives Slack status updates, and produces a blameless postmortem.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "devops",
+    "name": "pipeline-builder",
+    "description": "Use when a repository needs a new CI/CD pipeline or a major revision to an existing one. Generates GitHub Actions, Azure DevOps, or GitLab CI YAML tailored to the project stack (Node, Python, Go, container) with matrix builds, caching, artifact publishing, and environment-gated deploys.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "devops",
+    "name": "release-to-prod",
+    "description": "Use when a merged PR needs to be shipped to production end-to-end. Chains CI verification, canary deploy, SLO-driven auto-rollback, and changelog generation into a single auditable release run.",
+    "safety": "destructive"
+  },
+  {
+    "department": "infrastructure",
+    "name": "backup-strategy",
+    "description": "Use when a user wants to design or audit a backup posture across databases, object storage, and Kubernetes state; targets 3-2-1 (3 copies, 2 media, 1 offsite); sets RPO/RTO per workload tier; schedules Velero for K8s state and logical + physical backups for databases; enforces monthly restore tests. Produces a backup inventory, schedules, and a restore-test calendar.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "infrastructure",
+    "name": "cluster-health",
+    "description": "Use when a user wants a Kubernetes cluster health check, says \"is the cluster healthy\", \"something is off with the cluster\", inherits an unfamiliar cluster, or is triaging an ongoing incident. Walks node conditions, control-plane components, resource pressure, critical DaemonSets, pod lifecycle states, and recent events, then produces a severity-ranked issue list.",
+    "safety": "safe"
+  },
+  {
+    "department": "infrastructure",
+    "name": "infra-triage",
+    "description": "Use when a platform incident is reported (\"something's wrong with cluster X\", alerts firing, user-facing degradation of unknown origin). Runs structured first-response triage \u2014 cluster health, then network or TLS branches as evidence demands, then incident comms if impact is user-facing.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "infrastructure",
+    "name": "log-aggregation",
+    "description": "Use when a user wants to centralise Kubernetes logs, install Loki + Promtail or ELK (Elasticsearch + Logstash/Fluent Bit + Kibana), configure retention, wire log shipping from pods, or tune label/index hygiene. Picks the lightweight (Loki) or heavyweight (ELK) stack based on scale and budget, installs, validates ingestion, and produces a LogQL or KQL query cheat sheet.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "infrastructure",
+    "name": "monitoring-setup",
+    "description": "Use when a user wants to provision Kubernetes observability, install Prometheus/Grafana/Alertmanager, wire ServiceMonitors, import Golden Signal dashboards, or configure alert routing to Slack/PagerDuty. Installs kube-prometheus-stack via Helm, applies ServiceMonitors, loads dashboards for latency/traffic/errors/saturation, and commits Alertmanager routes.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "infrastructure",
+    "name": "network-diagnostics",
+    "description": "Use when a user reports connectivity failures, \"can't reach X\", DNS issues, TLS handshake errors, timeouts, or suspected firewall/NetworkPolicy problems. Walks a layered flow from DNS to TCP to TLS to application, audits K8s NetworkPolicy, cloud firewall / NSG rules, MTU, and emits a structured diagnosis with the exact failing layer and fix.",
+    "safety": "safe"
+  },
+  {
+    "department": "infrastructure",
+    "name": "ssl-certificate-manager",
+    "description": "Use when a user wants to audit TLS certificates across a Kubernetes estate, migrate to cert-manager with Let's Encrypt (HTTP-01 or DNS-01), set up expiry alerts (\u226430d warning / \u22647d critical), or rotate certs without downtime. Runs a cert inventory, issues / renews via cert-manager, and validates the ingress still serves the new chain.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "internal-comms",
+    "name": "announcement",
+    "description": "Use when drafting an internal or external announcement \u2014 product launches, milestones, or policy changes. Produces a tone-appropriate (formal or casual) draft with hook, substance, reason, and call-to-action, suitable for Slack, email, or an internal blog post.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "internal-comms",
+    "name": "changelog",
+    "description": "Use when preparing user-facing release notes from git history and PR metadata. Generates a Keep-a-Changelog-format document grouped by semantic version, translating commit jargon into user impact and filtering out internal-only changes.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "internal-comms",
+    "name": "comms-weekly",
+    "description": "Use when running the internal-comms team's weekly rhythm covering the leadership sync, an all-hands status update, and a conditional company-wide announcement. Bundles the week's artifacts into a single package markdown with distribution list and publish timestamps.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "internal-comms",
+    "name": "incident-report",
+    "description": "Use when an incident has been resolved and a blameless postmortem is needed. Reconstructs the timeline from Slack `#incident-*` channels, logs, and PagerDuty, then drafts a structured postmortem with 5-whys root cause analysis and owner-assigned action items.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "internal-comms",
+    "name": "meeting-notes",
+    "description": "Use when given a meeting transcript (Otter, Granola, Zoom, Google Meet, or manually typed) and need structured notes. Extracts decisions, action items with owner and deadline, open questions, and key points \u2014 omits small talk and verbatim transcription.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "internal-comms",
+    "name": "onboarding-guide",
+    "description": "Use when a new hire or transfer is joining a team and needs a structured onboarding document. Generates a Day 1 / Week 1 / Month 1 guide from repository README, CODEOWNERS, CI config, wiki pages, and team directory \u2014 including access checklist, reading list, first-PR target, glossary, and runbook index.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "internal-comms",
+    "name": "status-update",
+    "description": "Use when a team needs a weekly (or ad-hoc) written status update covering shipped work, in-flight work, next steps, risks, and asks. Pulls from git history, PRs, and the project board, then drafts a ~300-word update in plain language with no status-theater.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "analytics-report",
+    "description": "Use when the marketing team needs a weekly analytics rollup across GA4, Mixpanel, HubSpot, and social/email platforms. Produces a one-page digest with week-over-week changes, hypotheses for the changes, recommended next actions, and an explicit signal-vs-noise call on each metric.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "competitor-monitor",
+    "description": "Use when the marketing team needs a weekly competitive intelligence digest covering competitor content, positioning shifts, pricing changes, and product launches. Produces a dated digest with new content summaries, positioning deltas, pricing deltas, product moves, and a recommended response for each signal.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "content-writer",
+    "description": "Use when a marketer gives you a content brief (topic, audience, goal, length) and needs a publish-ready blog post, case study, or whitepaper. Produces a structured draft with hook, thesis, scannable body, CTA, and meta description in the brand voice defined in references/brand-voice-guide.md.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "email-campaign",
+    "description": "Use when a marketer needs a full email sequence drafted (nurture, onboarding, re-engagement, or promotional) with subject line variants, mobile-first body copy, a single CTA per email, and CAN-SPAM/GDPR compliance baked in. Pulls from references/email-templates.md for proven sequence structures.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "marketing-weekly",
+    "description": "Use when running the marketing team's weekly content cycle end-to-end on a Mon-Fri cadence. Orchestrates competitor monitoring, long-form content, SEO, social, email, and analytics into a single weekly report.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "seo-optimizer",
+    "description": "Use when a page or post needs keyword research, intent classification, and on-page SEO review before publish. Produces a keyword map (seed to related queries with intent), on-page recommendations (title, meta, headings, links, alt text, schema), and a Core Web Vitals checklist.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "marketing",
+    "name": "social-media",
+    "description": "Use when a marketer needs to atomize a pillar piece (blog post, launch, case study) into platform-native social posts for LinkedIn, X/Twitter, and the newsletter. Produces posts that match each platform's shape, with posting-time guidance and zero hashtag spam.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "qa",
+    "name": "accessibility-audit",
+    "description": "Use when a page or flow needs a WCAG 2.1 AA conformance audit. Runs axe-core against the live DOM via Chrome DevTools MCP, inspects the accessibility tree, verifies keyboard navigation and focus order, checks color contrast, ARIA roles, landmarks, headings, form labels, skip links, and alt text \u2014 and reports every violation with a code-level fix suggestion.",
+    "safety": "safe"
+  },
+  {
+    "department": "qa",
+    "name": "api-test-generator",
+    "description": "Use when an OpenAPI 3.x specification (or URL to one) needs to be turned into a runnable API test suite. Generates Schemathesis property-based tests, REST-assured (Java) suites, or supertest (Node) specs covering positive, negative, auth, and rate-limit flows \u2014 and validates every response against the declared schema.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "qa",
+    "name": "bug-report",
+    "description": "Use when a defect needs to be filed in a structured, reproducible format. Produces a bug report with an observed-behavior title, environment, numbered steps to reproduce, expected vs. actual, frequency, severity, priority, attachments, related tickets, and workaround. Enforces reproducibility before filing.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "qa",
+    "name": "e2e-test-generator",
+    "description": "Use when a user story, acceptance criteria, or Jira ticket needs to be turned into a runnable Playwright or Cypress end-to-end test. Generates page-object-model specs with data-testid selectors, explicit waits, network mocking for edge cases, screenshot-on-failure, and inline accessibility assertions.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "qa",
+    "name": "full-regression",
+    "description": "Use when preparing a release build for production and a complete pre-release QA sweep is required. Orchestrates API, E2E, performance, and accessibility testing, then consolidates results into a single release-readiness report with a go/no-go recommendation.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "qa",
+    "name": "performance-test",
+    "description": "Use when a page, release candidate, or route needs a Core Web Vitals and Lighthouse audit with prioritized fix recommendations. Runs Lighthouse via Chrome DevTools MCP, captures a performance trace, analyzes long tasks and render-blocking resources, and produces actionable guidance per metric (LCP, INP, CLS, TTFB, FCP).",
+    "safety": "safe"
+  },
+  {
+    "department": "qa",
+    "name": "test-data-generator",
+    "description": "Use when realistic, seeded test data is needed from a JSON Schema, OpenAPI component schema, or database schema (PostgreSQL / MySQL / SQLite DDL). Generates reproducible records that honor constraints (unique, min/max, enum, foreign keys, formats) using faker libraries, and emits SQL inserts, JSON, or CSV. Supports a seed for deterministic runs.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "sales",
+    "name": "competitive-analysis",
+    "description": "Use when a rep needs a battlecard against a named competitor for a live deal or quarterly enablement. Maps competitor positioning, ICP, pricing, differentiators, weaknesses, win/loss patterns, and public review sentiment into a one-page battlecard.",
+    "safety": "safe"
+  },
+  {
+    "department": "sales",
+    "name": "email-outreach",
+    "description": "Use when a rep needs a personalized outbound email sequence grounded in a research brief. Produces a 3-step cold or 4-step warm sequence with subject lines under 45 characters, bodies under 120 words, one clear CTA per email, and no filler phrases.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "sales",
+    "name": "lead-research",
+    "description": "Use when a rep needs a pre-outreach account brief on a named company. Produces a one-page dossier covering firmographics, tech stack, trigger events, hiring signals, known pain points, and three concrete outreach angles tied to triggers.",
+    "safety": "safe"
+  },
+  {
+    "department": "sales",
+    "name": "meeting-prep",
+    "description": "Use when a rep has a customer meeting booked and needs a pre-meeting brief. Produces a one-page dossier with company context, attendee LinkedIn profiles and recent activity, role-based priorities, a draft agenda, talking points tied to research, anticipated objections, and a defined success metric.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "sales",
+    "name": "outbound-sequence",
+    "description": "Use when a rep needs a complete, personalized outbound package for a named prospect account. Orchestrates research, competitive analysis, a 3-touch email sequence, and a discovery-call prep brief into a single reviewable markdown bundle.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "sales",
+    "name": "proposal-writer",
+    "description": "Use when a rep needs to generate a tailored customer proposal after discovery. Produces a full proposal document mapping their stated requirements to our solution, with scope, deliverables, phased timeline, pricing, assumptions, case studies, team bios, and next steps.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "sales",
+    "name": "rfp-responder",
+    "description": "Use when a rep receives a formal RFP, RFI, or security questionnaire. Parses the document into a requirement tree, maps each item to our capabilities, flags must-have gaps early, and drafts compliant section-by-section responses using the customer's language and cited evidence.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "security",
+    "name": "compliance-check",
+    "description": "Use when the user asks for a \"SOC 2 gap analysis\", \"ISO 27001 readiness check\", or evidence collection for an upcoming audit. Maps SOC 2 Trust Service Criteria (CC1-CC9) and ISO 27001 Annex A controls against collected evidence, identifies gaps, and produces a remediation ticket list with owner/priority.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "security",
+    "name": "compliance-remediation",
+    "description": "Use when compliance-check has produced control gaps (SOC2, ISO 27001, HIPAA, PCI) and you need to close them. Classifies each gap as Design / Operating / Evidence, drafts or configures the missing policy / control / evidence artifact, maps the closure to the control ID, and assembles the auditor-ready evidence locker.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "security",
+    "name": "container-remediation",
+    "description": "Use when container-scan has produced findings on a Docker/OCI image and you need to rebuild it clean. Rebases to a patched base image, upgrades OS packages, hardens the Dockerfile (non-root user, distroless or slim, multi-stage, HEALTHCHECK), strips secrets from layers using BuildKit mounts, and verifies closure by re-scanning with Trivy.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "security",
+    "name": "container-scan",
+    "description": "Use when the user asks to \"scan this container\", before a registry push, or as a release gate for a Docker/OCI image. Runs Trivy image + filesystem + secret scans, verifies distroless/non-root user, checks Dockerfile best practices, and blocks on Critical/High CVEs.",
+    "safety": "safe"
+  },
+  {
+    "department": "security",
+    "name": "dependency-audit",
+    "description": "Use when the user asks to \"audit dependencies\", \"check for CVEs\", or before a release. Runs CVE scanning across every detected package manager (npm/yarn/pnpm, pip/poetry, Go modules, Cargo, Maven/Gradle), produces CVSS-scored findings with fix-version recommendations and explicit flags for transitive dependencies.",
+    "safety": "safe"
+  },
+  {
+    "department": "security",
+    "name": "dependency-remediation",
+    "description": "Use when dependency-audit has produced CVE findings and you need to close them. Triages each finding into upgrade / transitive override / patch / replace / accept-with-mitigation, applies the fix per ecosystem (npm, pip, go, cargo, maven), verifies with tests, updates SBOM and lockfiles, and writes the audit trail.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "security",
+    "name": "full-security-audit",
+    "description": "Use when preparing for a release, a SOC2/PCI audit window, or any \"sweep everything\" security request. Chains secret-scanner, dependency-audit, security-audit, container-scan (if applicable), and pentest-report end-to-end and produces a single dated pentest report.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "security",
+    "name": "full-security-remediation",
+    "description": "Use when full-security-audit has produced findings across secrets, dependencies, SAST/DAST, containers, and compliance, and you want to close them end-to-end. Dispatches each class of finding to the paired remediation skill, re-runs the originating scanner to verify closure, computes before/after deltas, and writes a consolidated remediation report with residuals, exceptions, and follow-up tickets.",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "security",
+    "name": "pentest-report",
+    "description": "Use when the user asks to \"write up a pentest report\", \"assemble a security assessment deliverable\", or convert audit outputs into a client-ready document. Produces a structured report with executive summary, methodology, scope, findings (CVSS + CWE + remediation), risk matrix, and raw-evidence appendix from scanner JSON plus manual notes.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "security",
+    "name": "secret-remediation",
+    "description": "Use when secret-scanner has produced findings and leaked credentials need to be remediated. Rotates each credential at its provider, invalidates the old one, rewrites git history, updates allowlists for confirmed false positives, and installs prevention controls (pre-commit hook, CI gate, secret manager).",
+    "safety": "writes-shared"
+  },
+  {
+    "department": "security",
+    "name": "secret-scanner",
+    "description": "Use when the user asks to \"scan for secrets\", \"check for leaked credentials\", onboarding a new repo, or before open-sourcing. Performs deep git history scan with Gitleaks and TruffleHog, diffs against an allowlist, triages false positives, and guides credential-rotation-first remediation via git filter-repo or BFG.",
+    "safety": "safe"
+  },
+  {
+    "department": "security",
+    "name": "security-audit",
+    "description": "Use when the user asks for a full security audit, pre-release security gate, or \"scan this repo / service end-to-end\". Orchestrates DAST (ZAP, Nuclei, Wapiti), SAST (Semgrep, SonarQube), and SCA (OSV-Scanner, npm audit, pip-audit, govulncheck, cargo-audit), deduplicates findings, classifies by severity, and emits a combined markdown report.",
+    "safety": "writes-local"
+  },
+  {
+    "department": "security",
+    "name": "vulnerability-remediation",
+    "description": "Use when security-audit has produced SAST or DAST findings and they need to be fixed in code or config. Applies category-specific remediation patterns (injection, XSS, broken access control, crypto, misconfig, SSRF, deserialization), adds a regression test per finding, and re-runs the originating scanner rule to verify closure.",
+    "safety": "writes-shared"
+  }
+]
